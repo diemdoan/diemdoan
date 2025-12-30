@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Diem Doan</title>
+	<link rel="icon" type="image/png" href="images/tablogo.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #0a0a0a;
+            color: #e5e5e5;
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+        nav {
+            background: #1a1a1a;
+            border-bottom: 1px solid #2a2a2a;
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            color: #ffffff;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+        }
+
+        .nav-links a {
+            color: #a0a0a0;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 400;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #ffffff;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .page-title {
+            font-size: 2rem;
+            font-weight: 300;
+            letter-spacing: 3px;
+            margin-bottom: 3rem;
+            color: #ffffff;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        /* About Content */
+        .about-content {
+            background: #1a1a1a;
+            border: 1px solid #2a2a2a;
+            padding: 3rem;
+            animation: fadeIn 0.6s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .about-header {
+            display: flex;
+            gap: 3rem;
+            align-items: flex-start;
+            margin-bottom: 3rem;
+            padding-bottom: 3rem;
+            border-bottom: 1px solid #2a2a2a;
+        }
+
+        .profile-image {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .about-text h2 {
+            font-size: 1.8rem;
+            font-weight: 300;
+            color: #ffffff;
+            margin-bottom: 1.5rem;
+            letter-spacing: 2px;
+        }
+
+        .about-text p {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: #a0a0a0;
+            margin-bottom: 1.2rem;
+            font-weight: 300;
+        }
+
+        /* Skills Section */
+        .skills {
+            margin-bottom: 3rem;
+            padding-bottom: 3rem;
+            border-bottom: 1px solid #2a2a2a;
+        }
+
+        .skills h3 {
+            font-size: 1.2rem;
+            font-weight: 400;
+            color: #ffffff;
+            margin-bottom: 1.5rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .skill-tag {
+            background: transparent;
+            border: 1px solid #3a3a3a;
+            color: #e5e5e5;
+            padding: 0.6rem 1.2rem;
+            font-size: 0.85rem;
+            font-weight: 300;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .skill-tag:hover {
+            background: #2a2a2a;
+            border-color: #ffffff;
+        }
+
+        /* Contact Section */
+        .contact-info h3 {
+            font-size: 1.2rem;
+            font-weight: 400;
+            color: #ffffff;
+            margin-bottom: 1.5rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .contact-links {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-link {
+            display: inline-block;
+            padding: 0.8rem 1.8rem;
+            background: transparent;
+            color: #e5e5e5;
+            text-decoration: none;
+            border: 1px solid #3a3a3a;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        .contact-link:hover {
+            background: #ffffff;
+            color: #0a0a0a;
+            border-color: #ffffff;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            .nav-links {
+                gap: 2rem;
+            }
+
+            .about-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .profile-image {
+                margin: 0 auto;
+            }
+
+            .about-content {
+                padding: 2rem 1.5rem;
+            }
+
+            .contact-links {
+                justify-content: center;
+            }
+			
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">DIEM DOAN</div>
+            <div class="nav-links">
+                <a href="index.html">Portfolio</a>
+                <a href="about.html" class="active">About</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+        <h1 class="page-title">About Me</h1>
+        
+        <div class="about-content">
+            <div class="about-header">
+                <img src="images/khoanhtayn.png" alt="Profile" class="profile-image">
+                <div class="about-text">
+                    <h2>Hi, I'm Diem Doan Vo Khoa</h2>
+                    <p  style="font-size: 19px;">Welcome to my world!</p>
+					<p  style="font-size: 19px;">Contact me: diemnek7890@gmail.com </p>
+                </div>
+            </div>
+			
+			<div class="skills">
+                <h3>EDUCATION</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag" style="font-size: 17px;">
+					VIETNAM-KOREA UNIVERSITY OF INFORMATION AND COMMUNICATION TECHNOLOGY
+					<br>Engineer's degree, Digital Art specialized IT 2023-2027 (expected)
+					</span>
+                </div>
+            </div>
+
+            <div class="skills">
+                <h3>SKILLS</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">DIGITAL PAINTING</span>
+                    <span class="skill-tag">ILLUSTRATION</span>
+					<span class="skill-tag">GRAPHIC DESIGN</span>
+					<span class="skill-tag">MOTION GRAPHICS</span>
+					<span class="skill-tag">ANIMATION</span>
+					<span class="skill-tag">VIDEO EDITING</span>
+                </div>
+            </div>
+			
+			<div class="skills">
+                <h3>TOOLS</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">ADOBE PHOTOSHOP</span>
+                    <span class="skill-tag">ADOBE ILLUSTRATOR</span>					
+                    <span class="skill-tag">ADOBE ANIMATE</span>
+                    <span class="skill-tag">ADOBE PREMIERE</span>
+                    <span class="skill-tag">ADOBE AFTER EFFECTS</span>
+                    <span class="skill-tag">CLIP STUDIO PAINT</span>
+                </div>
+            </div>
+			
+			<div class="skills">
+                <h3>Development</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">JAVA</span>
+                    <span class="skill-tag">C++</span>					
+                    <span class="skill-tag">KOTLIN</span>
+                    <span class="skill-tag">HTML/CSS</span>
+                    <span class="skill-tag">JAVASCRIPT</span>
+					<span class="skill-tag">PHP</span>
+                    <span class="skill-tag">SQL</span>
+                </div>
+            </div>
+			
+			<div class="skills">
+                <h3>Language</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">ENGLISH</span>
+                    <span class="skill-tag">VIETNAMESE</span>				
+                </div>
+            </div>
+
+            <div class="contact-info">
+                <h3>FIND ME</h3>
+                <div class="contact-links">
+                    <a class="contact-link">EMAIL: diemnek7890@gmail.com</a>
+                    <a href="https://www.facebook.com/diem.doan.323687" target="_blank" class="contact-link">FACEBOOK</a>
+					<a href="https://www.instagram.com/diemmmmmmm110/" target="_blank" class="contact-link">INSTAGRAM</a>
+                    <a href="https://www.youtube.com/@Diemstu" target="_blank" class="contact-link">YOUTUBE</a>                
+            </div>
+        </div>
+    </div>
+</body>
+</html>

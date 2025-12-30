@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Diem Doan</title>
+	<link rel="icon" type="image/png" href="images/tablogo.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #0a0a0a;
+            color: #e5e5e5;
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+        nav {
+            background: #1a1a1a;
+            border-bottom: 1px solid #2a2a2a;
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            color: #ffffff;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+        }
+
+        .nav-links a {
+            color: #a0a0a0;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 400;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #ffffff;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        /* Section Title */
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 300;
+            letter-spacing: 3px;
+            color: #ffffff;
+            text-transform: uppercase;
+            margin-bottom: 2.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #2a2a2a;
+        }
+
+        /* Masonry Grid for Images */
+        .portfolio-section {
+            margin-bottom: 6rem;
+        }
+
+        .portfolio-grid {
+            column-count: 3;
+            column-gap: 1.5rem;
+        }
+
+        .portfolio-item {
+            break-inside: avoid;
+            margin-bottom: 1.5rem;
+            background: #1a1a1a;
+            transition: opacity 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .portfolio-item:hover {
+            opacity: 0.85;
+        }
+
+        .portfolio-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Lightbox Modal */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .lightbox-image {
+            max-width: 100%;
+            max-height: 75vh;
+            object-fit: contain;
+        }
+
+        .lightbox-caption {
+            color: #e5e5e5;
+            font-size: 1rem;
+            font-weight: 300;
+            letter-spacing: 1px;
+            text-align: center;
+            max-width: 800px;
+            line-height: 1.6;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .lightbox-close:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .lightbox-close::before,
+        .lightbox-close::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 20px;
+            height: 1px;
+            background: #ffffff;
+        }
+
+        .lightbox-close::before {
+            transform: translate(-50%, -50%) rotate(45deg);
+        }
+
+        .lightbox-close::after {
+            transform: translate(-50%, -50%) rotate(-45deg);
+        }
+
+        /* Video Section */
+        .video-section {
+            margin-top: 6rem;
+        }
+
+        .video-link-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .video-link {
+            display: block;
+            position: relative;
+            overflow: hidden;
+            background: #1a1a1a;
+            transition: opacity 0.3s ease;
+        }
+
+        .video-link:hover {
+            opacity: 0.85;
+        }
+
+        .video-thumbnail {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+        }
+
+        .video-thumbnail img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .play-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            transition: transform 0.3s ease;
+        }
+
+        .video-link:hover .play-button {
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .portfolio-grid {
+                column-count: 2;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            .portfolio-grid {
+                column-count: 1;
+            }
+
+            .nav-links {
+                gap: 2rem;
+            }
+
+            .lightbox-close {
+                top: 1rem;
+                right: 1rem;
+            }
+        }
+
+        /* Loading Animation */
+        .portfolio-item img {
+            opacity: 0;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">DIEM DOAN</div>
+            <div class="nav-links">
+                <a href="index.html" class="active">Portfolio</a>
+                <a href="about.html">About</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Illustrator Section -->
+        <section class="portfolio-section">
+            <h2 class="section-title">Illustration</h2>
+            <div class="portfolio-grid">
+                <div class="portfolio-item" onclick="openLightbox('images/bia.png', 'Book Cover Illustration Project')">
+                    <img src="images/bia.png" alt="Artwork">
+                </div>
+                
+                <div class="portfolio-item" onclick="openLightbox('images/itpenny.png', 'IT fan art')">
+                    <img src="images/itpenny.png" alt="Artwork">
+                </div>
+                
+                <div class="portfolio-item" onclick="openLightbox('images/fanarrt.png', 'LOL fan art: Zyra and Teemo in Pho restaurant')">
+                    <img src="images/fanarrt.png" alt="Artwork">
+                </div>
+                
+                <div class="portfolio-item" onclick="openLightbox('images/fightclub.png', 'Fight Club fan art')">
+                    <img src="images/fightclub.png" alt="Artwork">
+                </div>
+                
+                <div class="portfolio-item" onclick="openLightbox('images/hungho.png', 'Detachment fan art')">
+                    <img src="images/hungho.png" alt="Artwork">
+                </div>
+                
+                <div class="portfolio-item" onclick="openLightbox('images/tasteofthing.png', 'The Taste of Things fan art')">
+                    <img src="images/tasteofthing.png" alt="Artwork">
+                </div>
+
+                <div class="portfolio-item" onclick="openLightbox('images/khachsan.png', 'The Grand Budapest Hotel fan art')">
+                    <img src="images/khachsan.png" alt="Artwork">
+                </div>
+            </div>
+        </section>
+
+        <!-- Animation Section -->
+        <section class="portfolio-section video-section">
+            <h2 class="section-title">Animation</h2>
+            <div class="video-link-container">
+                <!-- Click vào sẽ mở YouTube trong tab mới -->
+                <a href="https://www.youtube.com/watch?v=uRXIvewpqDA" target="_blank" class="video-link">
+                    <div class="video-thumbnail">
+                        <img src="images/thumbkite.png" alt="Video thumbnail">
+                        <div class="play-button">
+                            <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+                                <circle cx="40" cy="40" r="40" fill="rgba(255,255,255,0.9)"/>
+                                <path d="M32 25L55 40L32 55V25Z" fill="#000"/>
+                            </svg>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </section>
+		
+		 <section class="portfolio-section videomotion-section">
+			<h2 class="section-title">Motion Graphics</h2>
+			<div class="video-link-container">
+				<video controls width="100%">
+					<source src="images/cheryyne.mp4" type="video/mp4">
+				</video>
+			</div>
+		</section>
+		
+		<!-- <section class="portfolio-section tvc-section">
+			<h2 class="section-title">TVC</h2>
+
+			<div class="video-link-container">
+				<video controls width="100%">
+					<source src="images/tvc.mp4" type="video/mp4">
+				</video>
+			</div>
+		</section>-->
+		
+		<!-- <section class="portfolio-section dev-section">
+			<h2 class="section-title">Development</h2>
+			<h3>This website<h3> 
+		</section> -->
+		
+		<!-- <section class="portfolio-section graphicdesign-section">
+			<h2 class="section-title">Graphic Design</h2>
+			<h3>This website<h3> 
+		</section> -->
+
+    </div>
+
+    <!-- Lightbox Modal - CHỈ cho ảnh -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <div class="lightbox-close"></div>
+        <div class="lightbox-content" onclick="event.stopPropagation()">
+            <img id="lightbox-img" class="lightbox-image" src="" alt="">
+            <p id="lightbox-caption" class="lightbox-caption"></p>
+        </div>
+    </div>
+
+    <script>
+        // Image Lightbox
+        function openLightbox(imgSrc, caption) {
+            document.getElementById('lightbox').classList.add('active');
+            document.getElementById('lightbox-img').src = imgSrc;
+            document.getElementById('lightbox-caption').textContent = caption;
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Video Lightbox
+        function openVideoLightbox() {
+            window.open('https://www.youtube.com/watch?v=uRXIvewpqDA', '_blank');
+        }
+
+        function closeVideoLightbox() {
+            const videoLightbox = document.getElementById('video-lightbox');
+            const videoIframe = document.getElementById('video-iframe');
+            
+            // Xóa src để dừng video
+            videoIframe.src = '';
+            videoLightbox.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close lightbox with ESC key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeLightbox();
+                closeVideoLightbox();
+            }
+        });
+    </script>
+</body>
+</html>
